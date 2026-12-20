@@ -1,0 +1,36 @@
+# Impossible Travel Detector
+
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+
+Flags **impossible travel** in sign-in logs: the same account signing in from Melbourne and Frankfurt two hours apart. Nobody flies that fast — it's usually stolen credentials being used overseas (MITRE ATT&CK **T1078 Valid Accounts**), or occasionally a VPN false positive an analyst should verify.
+
+## How it works
+- Reads a CSV sign-in log (`timestamp,user,city,lat,lon,ip`) — synthetic sample included
+- Haversine distance between consecutive sign-ins per user ÷ elapsed time = required speed
+- Flags anything above **900 km/h** (faster than a commercial jet); threshold configurable
+- Ignores short hops (<100 km) to cut noise; JSON mode and exit code 1 on findings
+- Standard library only; pytest tests
+
+## Quick start
+```bash
+git clone https://github.com/prajwal-sharma-cyber/impossible-travel-detector.git
+cd impossible-travel-detector
+python src/detector.py data/sample_signins.csv
+python src/detector.py data/sample_signins.csv --max-speed 800 --json
+python -m pytest -q
+```
+
+## Sample output
+```text
+[HIGH] ceo.office: Melbourne -> Frankfurt (16321 km in 2.5 h = 6529 km/h) (T1078 Valid Accounts)
+  -> Verify with user (VPN use is a common false positive); if unconfirmed, revoke sessions, reset password, review sign-in risk
+```
+
+## Analyst notes
+Always check VPN/proxy egress and shared/service accounts before declaring compromise. Correlate with MFA result, device compliance and sign-in risk score (e.g. Entra ID Protection) for a confident verdict.
+
+## Skills demonstrated
+Identity threat detection · geospatial maths · log analysis · ATT&CK mapping · Python testing
+
+## Author
+Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (2026) · Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
