@@ -26,6 +26,17 @@ python -m pytest -q
   -> Verify with user (VPN use is a common false positive); if unconfirmed, revoke sessions, reset password, review sign-in risk
 ```
 
+## VPN false positives
+
+`src/vpn_allowlist.py` wraps the detector with a CSV allowlist of known
+corporate VPN egress IPs, so a Melbourne sign-in followed by a Singapore VPN
+gateway no longer pages anyone. Suppressed pairs are still reported with the
+reason, never silently dropped. See [`docs/vpn-allowlist.md`](docs/vpn-allowlist.md).
+
+```bash
+python src/vpn_allowlist.py data/sample_signins_vpn.csv data/vpn_allowlist.csv
+```
+
 ## Analyst notes
 Always check VPN/proxy egress and shared/service accounts before declaring compromise. Correlate with MFA result, device compliance and sign-in risk score (e.g. Entra ID Protection) for a confident verdict.
 
