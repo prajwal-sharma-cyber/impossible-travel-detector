@@ -37,6 +37,18 @@ reason, never silently dropped. See [`docs/vpn-allowlist.md`](docs/vpn-allowlist
 python src/vpn_allowlist.py data/sample_signins_vpn.csv data/vpn_allowlist.csv
 ```
 
+## First-seen locations
+
+`src/known_locations.py` catches what the speed check cannot: a single
+sign-in from a city the user has never used before, once they have an
+established baseline. It alerts once per new city (MEDIUM, or HIGH in
+the small hours), so a genuine trip is one ticket, not twenty. See
+[`docs/known-locations.md`](docs/known-locations.md).
+
+```bash
+python src/known_locations.py data/sample_known_locations.csv
+```
+
 ## Analyst notes
 Always check VPN/proxy egress and shared/service accounts before declaring compromise. Correlate with MFA result, device compliance and sign-in risk score (e.g. Entra ID Protection) for a confident verdict.
 
