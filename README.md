@@ -4,6 +4,23 @@
 
 Flags **impossible travel** in sign-in logs: the same account signing in from Melbourne and Frankfurt two hours apart. Nobody flies that fast — it's usually stolen credentials being used overseas (MITRE ATT&CK **T1078 Valid Accounts**), or occasionally a VPN false positive an analyst should verify.
 
+## How to access this project
+
+**Who it's for:** SOC/identity analysts checking stolen-credential sign-ins (ATT&CK T1078), and learners studying identity detection.
+
+**You need:** Python 3.10+; standard library only (pytest only for tests).
+
+1. Open the repository on GitHub and read this README top to bottom — the sample output below shows what you should see.
+2. Clone it and run the included synthetic sample (no real data needed):
+
+```bash
+git clone https://github.com/prajwal-sharma-cyber/impossible-travel-detector.git
+cd impossible-travel-detector
+python src/detector.py data/sample_signins.csv
+```
+
+3. Compare your terminal output with **Sample output** below, then explore the linked `docs/` guides and run the tests (`python -m pytest -q` where tests are included).
+
 ## How it works
 - Reads a CSV sign-in log (`timestamp,user,city,lat,lon,ip`) — synthetic sample included
 - Haversine distance between consecutive sign-ins per user ÷ elapsed time = required speed
