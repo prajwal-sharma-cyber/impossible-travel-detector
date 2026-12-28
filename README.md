@@ -66,6 +66,23 @@ the small hours), so a genuine trip is one ticket, not twenty. See
 python src/known_locations.py data/sample_known_locations.csv
 ```
 
+## Anonymiser / VPN-risk scoring
+
+Score sign-ins arriving via Tor, proxies or commercial VPNs (first-ever
+anonymised sign-in scores higher; corporate VPN stays quiet, MITRE T1090):
+
+```bash
+python3 src/anonymiser_risk.py data/sample_anonymiser.csv
+```
+
+Sample output:
+
+```json
+{"user": "b.user", "network_type": "tor", "score": 90, "severity": "CRITICAL", "first_anonymised_signin": true, "mitre": "T1090"}
+```
+
+See [docs/anonymiser-risk.md](docs/anonymiser-risk.md).
+
 ## Analyst notes
 Always check VPN/proxy egress and shared/service accounts before declaring compromise. Correlate with MFA result, device compliance and sign-in risk score (e.g. Entra ID Protection) for a confident verdict.
 

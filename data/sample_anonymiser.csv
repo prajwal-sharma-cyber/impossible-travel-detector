@@ -1,0 +1,6 @@
+timestamp,user,city,ip,network_type
+2026-12-28T09:00:00+11:00,a.analyst,Melbourne,198.51.100.7,residential
+2026-12-28T10:00:00+11:00,a.analyst,Melbourne,203.0.113.9,corporate_vpn
+2026-12-28T03:12:00+11:00,b.user,Unknown,192.0.2.44,tor
+2026-12-27T09:00:00+11:00,c.traveller,Sydney,203.0.113.20,commercial_vpn
+2026-12-28T09:00:00+11:00,c.traveller,Sydney,203.0.113.21,commercial_vpn
