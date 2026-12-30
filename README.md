@@ -91,3 +91,8 @@ Identity threat detection · geospatial maths · log analysis · ATT&CK mapping 
 
 ## Author
 Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (2026) · Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
+
+## Session-token reuse check (new)
+`src/token_reuse.py` flags the same token id used from two countries
+within 120 minutes (MITRE T1550.001). Run `python3 src/token_reuse.py`.
+See [docs/token-reuse.md](docs/token-reuse.md).
