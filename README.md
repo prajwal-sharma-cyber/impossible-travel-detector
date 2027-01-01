@@ -96,3 +96,9 @@ Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross Universi
 `src/token_reuse.py` flags the same token id used from two countries
 within 120 minutes (MITRE T1550.001). Run `python3 src/token_reuse.py`.
 See [docs/token-reuse.md](docs/token-reuse.md).
+
+## Country-velocity check (new)
+`src/country_velocity.py` flags 3+ sign-in countries in 24 hours (4+ =
+CRITICAL, MITRE T1078), with a VPN-egress allowlist. Run
+`python3 src/country_velocity.py`. See
+[docs/country-velocity.md](docs/country-velocity.md).
